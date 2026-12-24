@@ -35,4 +35,10 @@ public class StudentController {
         StudentResponse response = studentService.updateStudent(studentRequest, id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+        String response = studentService.deleteStudent(id);
+        return ResponseEntity.ok(response);
+    }
 }
